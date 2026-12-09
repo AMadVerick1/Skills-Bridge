@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillsBridge — Verified Youth Employment &amp; Career Hub (SA)</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-wrap">
+        <button class="brand-btn" id="brand-home" type="button" aria-label="SkillsBridge Home">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+              <rect width="32" height="32" rx="8" fill="#0B4F3F"/>
+              <path d="M5 21C8.5 14 13 11 16 11C19 11 23.5 14 27 21" stroke="#FBBF24" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M8 21V16M16 21V11M24 21V16" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+              <path d="M4 23H28" stroke="#34D399" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span>
+            <strong class="brand-name">SkillsBridge</strong>
+            <span class="brand-sub">Verified Youth Opportunities &bull; South Africa</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="header-controls">
+        <button id="low-data-toggle" class="low-data-btn" type="button" aria-pressed="false" title="Reduce visual weight and data usage for mobile networks">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="low-data-label">Low-Data Mode: Off</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="main-nav" aria-label="Primary Navigation">
+      <div class="container nav-scroll" id="nav-tabs">
+        <button class="nav-tab active" data-tab="opportunities" type="button">Verified Opportunities</button>
+        <button class="nav-tab" data-tab="career" type="button">Career Studio &amp; CV</button>
+        <button class="nav-tab" data-tab="scam-shield" type="button">Scam Shield</button>
+        <button class="nav-tab" data-tab="alerts" type="button">WhatsApp &amp; SMS Alerts</button>
+        <button class="nav-tab" data-tab="tracker" type="button">My Tracker <span class="nav-pill" id="tracker-count">0</span></button>
+        <button class="nav-tab" data-tab="research" type="button">Research &amp; Testing</button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="safety-strip" role="note">
+    <div class="container safety-inner">
+      <span><strong>Zero-Fee Promise:</strong> Legitimate jobs, learnerships &amp; bursaries NEVER charge application or uniform fees.</span>
+      <button class="link-inline" id="quick-scam-link" type="button">Check a suspicious advert &rarr;</button>
+    </div>
+  </div>
+
+  <main id="main-content" class="container main-shell">
+    <div id="view-root" aria-live="polite"></div>
+  </main>
+
+  <div id="modal-root" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title"></div>
+  <div id="toast-root" class="toast-container" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>SkillsBridge Prototype</strong> &mdash; Technopreneur Practical Module (PM-10-PS01 / PM-03)
+        <p class="muted-sm">Built by Anoxolo Madonsela, Lerato Shihambe, Palesa Kotelo, Thene Mohloai &amp; John Phiri.</p>
+      </div>
+      <div class="footer-meta">
+        <span id="payload-indicator" class="badge badge-neutral">Standard View</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

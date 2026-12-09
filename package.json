@@ -1,0 +1,19 @@
+{
+  "name": "skillsbridge",
+  "version": "1.0.0",
+  "description": "SkillsBridge: Central verified youth employment, learnership, bursary, and career-readiness platform prototype for South Africa.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/api.test.js"
+  },
+  "keywords": [
+    "skillsbridge",
+    "youth-employment",
+    "south-africa",
+    "learnerships",
+    "scam-shield"
+  ],
+  "author": "Anoxolo Madonsela, Lerato Shihambe, Palesa Kotelo, Thene Mohloai, John Phiri",
+  "license": "MIT"
+}
