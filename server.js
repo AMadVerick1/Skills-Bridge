@@ -1,3 +1,4 @@
+//Loads Node.js built-in modules and imports the application's storage and verification functions.
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -5,9 +6,11 @@ const crypto = require('crypto');
 const { readDb, writeDb } = require('./lib/store');
 const { analyzeJobAd, evaluateOpportunityVerification } = require('./lib/verification');
 
+//Defines the public directory and server port. Uses the hosting provider's assigned port when available.
 const PUBLIC_DIR = path.join(__dirname, 'public');
 const PORT = Number(process.env.PORT || 3050);
 
+// Maps file extensions to the correct content types so browsers know how to interpret files.
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -18,6 +21,7 @@ const MIME_TYPES = {
   '.ico': 'image/x-icon'
 };
 
+// Sends JSON responses to the client with the appropriate HTTP headers.
 function sendJson(res, statusCode, payload) {
   const body = JSON.stringify(payload);
   res.writeHead(statusCode, {
@@ -27,6 +31,7 @@ function sendJson(res, statusCode, payload) {
   res.end(body);
 }
 
+// Reads incoming request data and converts JSON request bodies into JavaScript objects. Limits requests to 1 MB.
 function readJsonBody(req) {
   return new Promise((resolve, reject) => {
     let raw = '';
@@ -48,12 +53,14 @@ function readJsonBody(req) {
   });
 }
 
+// Calculates how many days remain before an opportunity closes.
 function daysUntil(dateStr) {
   const target = new Date(dateStr + 'T23:59:59');
   const now = new Date();
   return Math.ceil((target.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
 }
 
+// Filters opportunities by search term, type, province, education, experience, verification status and urgency.
 function filterOpportunities(opportunities, query) {
   const q = (query.get('q') || '').trim().toLowerCase();
   const type = query.get('type') || 'All';
@@ -84,6 +91,7 @@ function filterOpportunities(opportunities, query) {
     .sort((a, b) => a.daysLeft - b.daysLeft);
 }
 
+// Serves frontend files such as HTML, CSS, JavaScript and images.
 function serveStatic(reqPath, res) {
   let safePath = reqPath === '/' ? '/index.html' : reqPath;
   safePath = path.normalize(safePath).replace(/^(\.\.[/\\])+/, '');
@@ -100,14 +108,17 @@ function serveStatic(reqPath, res) {
   res.end(content);
 }
 
+// Central API controller. Receives requests and directs them to the appropriate endpoint.
 async function handleApi(req, res, parsedUrl) {
   const pathname = parsedUrl.pathname;
   const method = req.method.toUpperCase();
 
+  // Checks whether the application server is running.
   if (pathname === '/api/health' && method === 'GET') {
     return sendJson(res, 200, { status: 'ok', app: 'SkillsBridge', timestamp: new Date().toISOString() });
   }
 
+  // Retrieves opportunities and applies the requested filters.
   if (pathname === '/api/opportunities' && method === 'GET') {
     const db = readDb();
     const list = filterOpportunities(db.opportunities, parsedUrl.searchParams);
@@ -118,6 +129,7 @@ async function handleApi(req, res, parsedUrl) {
     });
   }
 
+  // Validates and creates a new opportunity, evaluates its verification status and saves it
   if (pathname === '/api/opportunities' && method === 'POST') {
     const body = await readJsonBody(req);
     if (!body.title || !body.organization || !body.type || !body.province || !body.closingDate) {
@@ -161,6 +173,7 @@ async function handleApi(req, res, parsedUrl) {
     return sendJson(res, 201, { opportunity: newOpp, verification: evalResult });
   }
 
+  // Allows users to report suspicious opportunities and flags them for review.
   const reportMatch = pathname.match(/^\/api\/opportunities\/([^/]+)\/report$/);
   if (reportMatch && method === 'POST') {
     const oppId = reportMatch[1];
@@ -185,6 +198,7 @@ async function handleApi(req, res, parsedUrl) {
     return sendJson(res, 201, { report, opportunity: opp });
   }
 
+  // Retrieves existing applications and creates or updates tracked applications.
   if (pathname === '/api/applications' && method === 'GET') {
     const db = readDb();
     return sendJson(res, 200, { applications: db.applications });
@@ -245,6 +259,7 @@ async function handleApi(req, res, parsedUrl) {
     return sendJson(res, 200, { deleted: true });
   }
 
+  // Retrieves alert subscriptions and allows users to subscribe to opportunity alerts.
   if (pathname === '/api/alerts' && method === 'GET') {
     const db = readDb();
     return sendJson(res, 200, { alerts: db.alerts });
@@ -277,6 +292,7 @@ async function handleApi(req, res, parsedUrl) {
     return sendJson(res, 201, { alert: sub, previewMatches: matching });
   }
 
+  // Analyses submitted job advertisements, recruiter emails or URLs.
   if (pathname === '/api/scam-check' && method === 'POST') {
     const body = await readJsonBody(req);
     if (!body.text && !body.contactEmail && !body.sourceUrl) {
@@ -286,6 +302,7 @@ async function handleApi(req, res, parsedUrl) {
     return sendJson(res, 200, analysis);
   }
 
+  // Collects user feedback and calculates average ratings.
   if (pathname === '/api/feedback' && method === 'GET') {
     const db = readDb();
     const items = db.feedback || [];
@@ -347,11 +364,11 @@ function createServer() {
   });
 }
 
-if (require.main === module) {
-  const server = createServer();
-  server.listen(PORT, () => {
-    console.log(`SkillsBridge prototype running at http://localhost:${PORT}`);
-  });
-}
+// if (require.main === module) {
+//   const server = createServer();
+//   server.listen(PORT, () => {
+//     console.log(`SkillsBridge prototype running at http://localhost:${PORT}`);
+//   });
+// }
 
 module.exports = { createServer };
