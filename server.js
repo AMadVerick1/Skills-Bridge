@@ -6,7 +6,7 @@ const { readDb, writeDb } = require('./lib/store');
 const { analyzeJobAd, evaluateOpportunityVerification } = require('./lib/verification');
 
 const PUBLIC_DIR = path.join(__dirname, 'public');
-const PORT = Number(process.env.PORT || 3050);
+const port = process.env.PORT || 3000
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',

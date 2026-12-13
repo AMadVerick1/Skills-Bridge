@@ -409,22 +409,7 @@
       "flaggedForReview": false
     }
   ],
-  "applications": [
-    {
-      "id": "app-demo-1",
-      "opportunityId": "opp-101",
-      "opportunityTitle": "Wholesale & Retail Operations Learnership (NQF Level 3)",
-      "organization": "W&RSETA / Pepkor Retail Partner",
-      "status": "Outcome Received",
-      "completedChecklist": [
-        0,
-        1
-      ],
-      "totalChecklist": 4,
-      "notes": "Need to get Matric certified at SAPS tomorrow morning.",
-      "updatedAt": "2026-12-02"
-    }
-  ],
+  "applications": [],
   "alerts": [
     {
       "id": "alert-1",
