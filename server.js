@@ -349,6 +349,21 @@ async function handleApi(req, res, parsedUrl) {
   return sendJson(res, 404, { error: 'API endpoint not found' });
 }
 
+function createServer() {
+  return http.createServer(async (req, res) => {
+    try {
+      const parsedUrl = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
+      if (parsedUrl.pathname.startsWith('/api/')) {
+        await handleApi(req, res, parsedUrl);
+      } else {
+        serveStatic(parsedUrl.pathname, res);
+      }
+    } catch (err) {
+      sendJson(res, 500, { error: err.message || 'Internal server error' });
+    }
+  });
+}
+
 
 // Start the HTTP server
 const server = createServer();
